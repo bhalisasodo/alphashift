@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlphaShift Pulse Dashboard</title>
+  <link rel="stylesheet" href="/dashboard/style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div>
+        <h1>AlphaShift Pulse</h1>
+        <p>Visualize regime intelligence and backtest results for crypto assets.</p>
+      </div>
+      <div class="input-row">
+        <label for="asset-input">Asset</label>
+        <input id="asset-input" type="text" value="BTCUSDT" />
+        <button id="pulse-button">Fetch Pulse</button>
+        <button id="backtest-button">Run Backtest</button>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      <section class="panel">
+        <h2>Current Pulse</h2>
+        <div id="pulse-card" class="card">
+          <div class="card-badge-row">
+            <span id="pulse-status" class="status-badge status-ready"><span class="status-spinner"></span>Ready</span>
+          </div>
+          <div class="field"><span class="label">Asset</span><span id="pulse-asset">—</span></div>
+          <div class="field"><span class="label">State</span><span id="pulse-state">—</span></div>
+          <div class="field"><span class="label">Confidence</span><span id="pulse-confidence">—</span></div>
+          <div class="field"><span class="label">Transition Risk</span><span id="pulse-transition">—</span></div>
+          <div class="field"><span class="label">Signal</span><span id="pulse-signal">—</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Live Price</h2>
+        <div id="price-card" class="card price-card">
+        <div class="card-badge-row">
+          <span id="price-status" class="status-badge status-ready"><span class="status-spinner"></span>Ready</span>
+        </div>
+        <div class="field"><span class="label">Latest Price</span><span id="price-last">—</span></div>
+        <div class="field"><span class="label">Change</span><span id="price-change">—</span></div>
+        <div class="price-chart-container">
+          <canvas id="price-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+      <section class="panel">
+        <h2>Backtest Summary</h2>
+      <div id="backtest-card" class="card grid-2">
+        <div class="card-badge-row">
+          <span class="mode-badge">Fast mode</span>
+          <span id="backtest-status" class="status-badge status-ready"><span class="status-spinner"></span>Ready</span>
+        </div>
+        <div class="field"><span class="label">Total Return</span><span id="bt-total">—</span></div>
+        <div class="field"><span class="label">Buy & Hold</span><span id="bt-bh">—</span></div>
+        <div class="field"><span class="label">Annualized Return</span><span id="bt-ann">—</span></div>
+        <div class="field"><span class="label">Annualized Volatility</span><span id="bt-vol">—</span></div>
+        <div class="field"><span class="label">Sharpe Ratio</span><span id="bt-sharpe">—</span></div>
+        <div class="field"><span class="label">Max Drawdown</span><span id="bt-dd">—</span></div>
+      </div>
+    </section>
+
+      <section class="panel">
+        <h2>Model Tuning</h2>
+      <div class="card tuning-card">
+        <div class="card-badge-row">
+          <span class="mode-badge">Fast mode</span>
+          <span id="tuning-status" class="status-badge status-ready"><span class="status-spinner"></span>Ready</span>
+        </div>
+        <div class="tuning-row">
+          <label for="components-range">HMM Components</label>
+          <div class="range-input">
+            <input id="components-range" type="range" min="2" max="6" value="3" />
+            <span id="components-value">3</span>
+          </div>
+          <button id="compare-button">Compare Models</button>
+        </div>
+        <div class="tuning-info">
+          <span id="tuning-message">Compare model configurations across component sizes.</span>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section class="panel">
+      <h2>Model Tuning Results</h2>
+      <div class="card chart-card">
+        <canvas id="tuning-chart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel charts-row">
+      <div class="card chart-card">
+        <h2>Equity Curve</h2>
+        <canvas id="equity-chart"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h2>State Timeline</h2>
+        <canvas id="state-chart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Raw Response</h2>
+      <pre id="raw-output" class="output">Press a button to load data.</pre>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/dashboard/script.js"></script>
+</body>
+</html>
